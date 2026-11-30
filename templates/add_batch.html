@@ -14,7 +14,7 @@
     <select id="purchase_item_id" name="purchase_item_id" required>
       <option value="">Choose a purchase line</option>
       {% for item in purchase_items %}
-      <option value="{{ item.purchase_item_id }}"
+      <option value="{{ item.purchase_item_id }}" data-branch="{{ item.branch_id }}"
               {% if request.form.get('purchase_item_id') == (item.purchase_item_id | string) %}selected{% endif %}>
         #{{ item.purchase_item_id }} · {{ item.product_name }} · {{ item.branch_name }}
         · {{ item.unreceived }} {{ item.measurement_unit }} unreceived
@@ -25,14 +25,8 @@
 
   <div class="form-group">
     <label for="storage_id">Storage location</label>
-    <select id="storage_id" name="storage_id" required>
-      <option value="">Choose storage in the purchase branch</option>
-      {% for location in storage_locations %}
-      <option value="{{ location.storage_id }}"
-              {% if request.form.get('storage_id') == (location.storage_id | string) %}selected{% endif %}>
-        {{ location.branch_name }} · {{ location.storage_name }}
-      </option>
-      {% endfor %}
+    <select id="storage_id" name="storage_id" data-submitted-storage="{{ request.form.get('storage_id', '') }}" required>
+      <option value="">Choose a purchase line first</option>
     </select>
   </div>
 
@@ -58,6 +52,8 @@
   <button class="form-button" type="submit">Add Inventory Batch</button>
   <a href="{{ url_for('inventory.inventory') }}">Cancel</a>
 </form>
+<script id="branch-storage" type="application/json">{{ storage_locations|tojson }}</script>
+<script defer src="{{ url_for('static', filename='js/batch-storage.js') }}"></script>
 {% else %}
 <p>All existing purchase lines are fully received.</p>
 <a class="form-button" href="{{ url_for('operations.purchases') }}">Create a purchase</a>

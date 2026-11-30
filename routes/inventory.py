@@ -58,7 +58,7 @@ def add_batch():
 
     purchase_items = fetch_all("""
         SELECT pi.purchase_item_id, fp.product_name, fp.measurement_unit,
-               b.branch_name,
+               b.branch_id, b.branch_name,
                pi.quantity - COALESCE(SUM(ib.initial_quantity), 0) AS unreceived
         FROM purchase_item AS pi
         JOIN food_product AS fp USING (product_id)
@@ -66,13 +66,13 @@ def add_batch():
         JOIN branch AS b USING (branch_id)
         LEFT JOIN inventory_batch AS ib USING (purchase_item_id)
         GROUP BY pi.purchase_item_id, pi.quantity, fp.product_name,
-                 fp.measurement_unit, b.branch_name
+                 fp.measurement_unit, b.branch_id, b.branch_name
         HAVING pi.quantity > COALESCE(SUM(ib.initial_quantity), 0)
         ORDER BY pi.purchase_item_id DESC
     """)
 
     locations = fetch_all("""
-        SELECT sl.storage_id, sl.storage_name, b.branch_name
+        SELECT sl.storage_id, sl.storage_name, sl.branch_id, b.branch_name
         FROM storage_location AS sl
         JOIN branch AS b USING (branch_id)
         ORDER BY b.branch_name, sl.storage_name
