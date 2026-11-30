@@ -16,6 +16,8 @@ ExpiryAlert is a COE 418 Flask and MariaDB application for tracking restaurant p
 
 4. Open [ExpiryAlert](http://127.0.0.1:5001). The development server is intended for a local demo.
 
+On an existing installation, rerunning script 07 reapplies the listed grants and preserves existing account passwords. Replace the placeholders in a private copy for any account the script needs to create.
+
 ## Demo workflow
 
 Add a product and link it to a supplier in Products. Create a purchase in Purchases, then receive a partial quantity under Inventory → Add Batch. Open the batch's Stock Activity to record usage and waste, and filter Reports by branch to review stock and losses. Generate alerts in Expiration Alerts and acknowledge one. Refreshing again on the same day preserves the acknowledgment for the same batch and alert type.

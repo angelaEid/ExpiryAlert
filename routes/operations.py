@@ -104,11 +104,10 @@ def purchases():
             flash(str(exc), "error")
 
     offers = fetch_all("""
-        SELECT fp.product_id,
-               CONCAT(s.supplier_name, ' / ', fp.product_name) AS label
-        FROM supplier_product sp JOIN supplier s USING (supplier_id)
+        SELECT sp.supplier_id, fp.product_id, fp.product_name
+        FROM supplier_product sp
         JOIN food_product fp USING (product_id)
-        ORDER BY s.supplier_name, fp.product_name
+        ORDER BY fp.product_name
     """)
     rows = fetch_all("""
         SELECT purchase_id, branch_name, supplier_name, purchase_date, item_count, total_cost
@@ -183,7 +182,7 @@ def reports():
         SELECT branch_name, product_name, stock_quantity, usable_quantity,
                reorder_level, measurement_unit
         FROM v_branch_stock
-        WHERE stock_quantity < reorder_level AND (%s = 0 OR branch_id = %s)
+        WHERE usable_quantity < reorder_level AND (%s = 0 OR branch_id = %s)
         ORDER BY branch_name, product_name
     """, (branch, branch))
     waste = fetch_all("""

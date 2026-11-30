@@ -1,9 +1,10 @@
 USE expiryalert;
 
-CREATE USER 'expiry_final_app'@'127.0.0.1'
+-- Existing account passwords are preserved. Rotate them separately when needed.
+CREATE USER IF NOT EXISTS 'expiry_final_app'@'127.0.0.1'
     IDENTIFIED BY 'REPLACE_WITH_APP_PASSWORD';
 
-CREATE USER 'expiry_final_reader'@'127.0.0.1'
+CREATE USER IF NOT EXISTS 'expiry_final_reader'@'127.0.0.1'
     IDENTIFIED BY 'REPLACE_WITH_READER_PASSWORD';
 
 GRANT SELECT ON expiryalert.*

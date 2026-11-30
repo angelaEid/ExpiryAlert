@@ -151,7 +151,13 @@
       <fieldset class="purchase-line">
         <legend>Item {{ number }}</legend>
         <div class="form-grid line-grid">
-          {{ select_field("product_id", "Supplier offer", offers, "product_id", "label", number == 1, submitted_products[index]|default('')) }}
+          <div class="form-group">
+            <label>Product
+              <select name="product_id" data-submitted-product="{{ submitted_products[index]|default('') }}" {% if number == 1 %}required{% endif %}>
+                <option value="">Choose a supplier first</option>
+              </select>
+            </label>
+          </div>
           <div class="form-group">
             <label>Quantity
               <input name="quantity" type="number" min="0.01" step="0.01"
@@ -171,6 +177,8 @@
   </div>
   <footer class="workflow-footer"><button class="form-button" type="submit">Save purchase</button></footer>
 </form>
+<script id="supplier-offers" type="application/json">{{ offers|tojson }}</script>
+<script defer src="{{ url_for('static', filename='js/purchase-offers.js') }}"></script>
 
 <h2>Purchase history</h2>
 {{ data_table(rows) }}
@@ -226,7 +234,8 @@
   <button class="form-button">Filter</button>
 </form>
 
-<h2>Stock below reorder level</h2>
+<h2>Usable stock below reorder level</h2>
+<p class="subtitle">Expired batches count toward stock on hand. Reorder warnings use unexpired stock.</p>
 {{ data_table(stock) }}
 
 <h2>Waste and estimated loss</h2>
